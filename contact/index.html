@@ -4,32 +4,46 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Mary Smith 12345 | Contact Page</title>
+    <title>Marcelo Araujo 82163 | Contact Page</title>
 	<meta name="description" content="Short, unique description of web page. Often used as the snippet shown in search results. About 120 characters is ideal.">
+
+    <!-- Google Fonts: Bebas Neue & Orbitron -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Orbitron:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     
     <!-- Link to Tailwind CSS CDN -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
     <style type="text/tailwindcss">
 
-        /* Paste all CSS styles here */
+        @theme {
+            --font-display: "Bebas Neue", Impact, sans-serif;
+            --font-tech: "Orbitron", sans-serif;
+        }
+
+        @layer base {
+            body {
+                @apply bg-[#f3f4f6] text-[#111111] font-tech antialiased selection:bg-[#111111] selection:text-white;
+            }
+        }
 
 /* ===== Hero ===== */
 
     /* Navbar: logo on the left, links on the right. Below lg (1024px)
        the links move into a drop-down menu, opened by the menu button. */
     .site-nav {
-        @apply relative z-50 w-full;
+        @apply relative z-50 w-full border-b border-black/10 backdrop-blur-md;
     }
 
     /* "Sticky": add site-nav-sticky. The navbar stays at the top of
        the screen as the page scrolls, with a shadow to lift it. */
     .site-nav-sticky {
-        @apply sticky top-0 shadow-md;
+        @apply sticky top-0 shadow-sm;
     }
 
     .site-nav-bar {
-        @apply flex w-full items-center justify-between gap-8 px-8 py-4 md:px-12 xl:px-24;
+        @apply mx-auto flex w-full max-w-[1600px] items-center justify-between gap-8 px-8 py-4 md:px-12 xl:px-20;
     }
 
     /* Logo: 200 x 40 pixels */
@@ -38,17 +52,17 @@
     }
 
     .site-nav-logo img {
-        @apply block h-10 w-auto;
+        @apply block h-10 w-auto brightness-0;
     }
 
     /* Menu button: shown below lg only. The script swaps the
        menu icon for a close icon while the menu is open. */
     .site-nav-toggle {
-        @apply inline-flex size-11 cursor-pointer items-center justify-center rounded-md lg:hidden;
+        @apply inline-flex size-11 cursor-pointer items-center justify-center rounded-none border border-black/15 lg:hidden;
     }
 
     .site-nav-toggle svg {
-        @apply size-7;
+        @apply size-6;
     }
 
     .site-nav-icon-close,
@@ -63,7 +77,7 @@
     /* Links. Below lg: a drop-down panel under the bar, shown when
        the script adds site-nav-open to the nav. From lg: a row. */
     .site-nav-menu {
-        @apply absolute inset-x-0 top-full hidden flex-col px-8 pt-2 pb-6 shadow-lg md:px-12 lg:static lg:flex lg:flex-row lg:items-center lg:gap-8 lg:p-0 lg:shadow-none;
+        @apply absolute inset-x-0 top-full hidden flex-col border-b border-black/10 px-8 pt-2 pb-6 shadow-lg md:px-12 lg:static lg:flex lg:flex-row lg:items-center lg:gap-10 lg:border-0 lg:p-0 lg:shadow-none;
     }
 
     .site-nav-open .site-nav-menu {
@@ -71,24 +85,29 @@
     }
 
     .site-nav-link {
-        @apply block py-3 text-lg font-medium transition-colors lg:py-2 lg:text-lg;
+        @apply relative block py-3 font-tech text-xs font-bold tracking-[0.2em] uppercase transition-opacity hover:opacity-65 lg:py-2;
     }
 
     /* The link to the page you are on: add aria-current="page" */
     .site-nav-link[aria-current="page"] {
-        @apply font-semibold;
+        @apply font-extrabold;
+    }
+
+    .site-nav-link[aria-current="page"]::after {
+        content: "";
+        @apply absolute inset-x-0 bottom-0 hidden h-[2px] bg-[#111111] lg:block;
     }
 
     /* Last link as a button: its shape and colours are classes in the HTML */
     .site-nav-button {
-        @apply mt-3 inline-flex items-center justify-center border-2 border-transparent px-5 py-2 text-base font-semibold transition-colors lg:mt-0;
+        @apply mt-3 inline-flex items-center justify-center border border-[#111111] px-6 py-2.5 font-tech text-xs font-bold tracking-[0.2em] uppercase transition-all duration-200 lg:mt-0;
     }
 
     .site-nav-toggle:focus-visible,
     .site-nav-logo:focus-visible,
     .site-nav-link:focus-visible,
     .site-nav-button:focus-visible {
-        outline: 2px solid currentColor;
+        outline: 2px solid #111111;
         outline-offset: 4px;
     }
 
@@ -98,21 +117,22 @@
 @layer components {
 
     .hero {
-        @apply flex w-full items-center px-8 py-16 md:px-12 md:pt-12 md:pb-14 py-14 xl:px-24;
+        @apply flex w-full items-center border-b border-black/10 px-8 py-16 md:px-12 md:pt-14 md:pb-16 xl:px-20;
+        background: radial-gradient(circle at 25% 50%, #ffffff 0%, #f3f4f6 58%, #e5e7eb 100%);
     }
 
     .hero-content {
-        @apply w-full max-w-5xl xl:max-w-6xl;
+        @apply mx-auto w-full max-w-[1440px];
     }
 
     .hero h1 {
-        @apply font-sans font-normal leading-[1.1] tracking-tight text-5xl md:text-6xl lg:text-8xl;
+        @apply font-display font-normal uppercase leading-[0.88] tracking-[0.02em] text-7xl sm:text-8xl xl:text-[7.5rem];
         overflow-wrap: anywhere;
         white-space: pre-wrap;
     }
 
     .hero h2 {
-        @apply mt-8 font-sans font-normal leading-snug text-2xl lg:text-3xl xl:text-4xl;
+        @apply mt-7 max-w-[54ch] border-l-2 border-[#111111] pl-5 font-tech font-medium leading-[1.8] tracking-[0.04em] text-sm sm:text-base xl:text-lg;
         overflow-wrap: anywhere;
         white-space: pre-wrap;
     }
@@ -131,23 +151,23 @@
 @layer components {
 
     .form-split {
-        @apply w-full px-8 pt-12 pb-12 lg:px-12 xl:pt-16 xl:pb-16;
+        @apply w-full px-8 pt-16 pb-20 lg:px-12 xl:px-20 xl:pt-20 xl:pb-24;
     }
 
     /* Two columns from lg (1024px): text and image side by side,
        vertically centred. Below lg they stack, image first. */
     .form-split-grid {
-        @apply mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16;
+        @apply mx-auto grid w-full max-w-[1440px] grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-12;
     }
 
     /* Text column. In the HTML the text comes first (logical reading
        order); CSS order controls where the image appears. */
     .form-split-text {
-        @apply w-full text-lg;
+        @apply w-full border border-black/15 bg-white p-6 sm:p-8 lg:col-span-7;
     }
 
     .form-split-media {
-        @apply order-first lg:order-none;
+        @apply order-first lg:order-none lg:col-span-5;
     }
 
     /* "Image on left": add form-split-reverse to the section */
@@ -156,13 +176,13 @@
     }
 
     .form-split h2 {
-        @apply text-3xl md:text-4xl font-normal leading-tight tracking-tight;
+        @apply font-display text-4xl md:text-5xl font-normal uppercase leading-none tracking-[0.03em];
         overflow-wrap: anywhere;
         white-space: pre-wrap;
     }
 
     .form-split p {
-        @apply mt-5 leading-relaxed;
+        @apply mt-3 font-tech text-xs sm:text-sm leading-[1.8] tracking-[0.03em];
         overflow-wrap: anywhere;
         white-space: pre-wrap;
     }
@@ -176,9 +196,9 @@
         @apply mt-0;
     }
 
-    /* Image: fills its column at its natural 4:3 shape */
+    /* Image: studio frame with hairline border and shadow */
     .form-split-image {
-        @apply block h-auto w-full;
+        @apply block h-auto w-full border border-black/15 bg-white p-2 shadow-[0_24px_50px_rgba(17,17,17,0.10)];
     }
 
     /* "Image fills column": add form-split-fill to the section. The image
@@ -207,7 +227,7 @@
     /* Form: labels above full-width fields. Colours, border width
        and corners are classes in the HTML. */
     .form-split-form {
-        @apply mt-8 flex flex-col gap-5;
+        @apply mt-8 flex flex-col gap-5 border-t border-black/10 pt-6;
     }
 
     .form-split-row {
@@ -215,11 +235,11 @@
     }
 
     .form-split-row label {
-        @apply text-base font-semibold;
+        @apply font-tech text-[11px] font-bold uppercase tracking-[0.16em];
     }
 
     .form-split-field {
-        @apply w-full px-4 py-3 text-base transition-colors focus:outline-2 focus:outline-offset-2;
+        @apply w-full px-4 py-3 font-tech text-xs sm:text-sm transition-colors focus:outline-2 focus:outline-offset-2;
     }
 
     textarea.form-split-field {
@@ -232,17 +252,17 @@
     }
 
     .form-split-button {
-        @apply inline-flex cursor-pointer items-center justify-center gap-2 border-2 border-transparent px-7 py-3 text-base font-semibold transition-colors duration-200 focus-visible:outline-offset-4;
+        @apply inline-flex cursor-pointer items-center justify-center gap-3 border border-[#111111] px-8 py-3.5 font-tech text-xs font-bold uppercase tracking-[0.18em] transition-all duration-200 focus-visible:outline-offset-4;
     }
 
     /* Optional icon after the button text */
     .form-split-button-icon {
-        @apply size-5 shrink-0 transition-transform duration-200;
+        @apply size-4 shrink-0 transition-transform duration-200;
     }
 
     /* Arrows nudge in their direction on hover */
     .form-split-button:hover .form-split-icon-nudge-right {
-        @apply motion-safe:translate-x-0.75;
+        @apply motion-safe:translate-x-1;
     }
 
     .form-split-button:hover .form-split-icon-nudge-up-right {
@@ -253,7 +273,7 @@
     /* Badge: a short label above the H2. Its shape, weight and
        colours are classes in the HTML. */
     .form-split-badge {
-        @apply mb-5 inline-block px-3 py-1.5 text-sm font-normal;
+        @apply mb-5 inline-block px-3 py-1.5 font-tech text-xs font-bold uppercase tracking-[0.16em];
         overflow-wrap: anywhere;
         white-space: pre-wrap;
     }
@@ -273,11 +293,11 @@
        copyright bar underneath. Centred unless site-footer-left
        is added to the footer. */
     .site-footer {
-        @apply w-full;
+        @apply w-full border-t border-black/15;
     }
 
     .site-footer-main {
-        @apply px-6 py-12 md:px-12 md:py-16;
+        @apply px-6 py-14 md:px-12 md:py-20;
     }
 
     .site-footer-inner {
@@ -289,22 +309,22 @@
     }
 
     .site-footer-name {
-        @apply font-normal leading-tight tracking-tight text-5xl lg:text-6xl;
+        @apply font-display font-normal uppercase leading-none tracking-[0.03em] text-6xl lg:text-7xl;
         overflow-wrap: anywhere;
     }
 
     .site-footer-tagline {
-        @apply mt-3 leading-snug text-2xl md:text-3xl lg:text-4xl;
+        @apply mt-3 font-tech font-bold tracking-[0.25em] uppercase text-xs md:text-sm;
         overflow-wrap: anywhere;
     }
 
     /* Links: a list inside a nav, underlined in both states */
     .site-footer-nav {
-        @apply mt-8;
+        @apply mt-10;
     }
 
     .site-footer-links {
-        @apply flex flex-wrap justify-center gap-x-10 gap-y-3;
+        @apply flex flex-wrap justify-center gap-x-8 gap-y-3;
     }
 
     .site-footer-left .site-footer-links {
@@ -312,13 +332,13 @@
     }
 
     .site-footer-link {
-        @apply underline decoration-[0.06em] underline-offset-[0.4em] transition-colors text-lg md:text-xl lg:text-2xl;
+        @apply font-tech text-xs font-bold tracking-[0.18em] uppercase underline decoration-[1px] underline-offset-[6px] transition-opacity hover:opacity-60;
     }
 
     /* Social icons: each link has an aria-label, because an icon
        on its own says nothing to a screen reader. */
     .site-footer-social {
-        @apply mt-12 flex flex-wrap justify-center gap-8 md:gap-10 lg:gap-12;
+        @apply mt-10 flex flex-wrap justify-center gap-6 lg:fixed lg:right-6 lg:top-1/2 lg:z-40 lg:mt-0 lg:-translate-y-1/2 lg:flex-col lg:gap-5;
     }
 
     .site-footer-left .site-footer-social {
@@ -326,18 +346,18 @@
     }
 
     .site-footer-social a {
-        @apply inline-flex transition-colors;
+        @apply inline-flex items-center justify-center p-1.5 transition-transform duration-200 hover:scale-110;
     }
 
     .site-footer-icon {
-        @apply size-8;
+        @apply size-5;
     }
 
     .site-footer-link:focus-visible,
     .site-footer-social a:focus-visible {
         outline: 2px solid currentColor;
         outline-offset: 4px;
-        border-radius: 2px;
+        border-radius: 0;
     }
 
     /* Whatever comes first starts at the top */
@@ -347,7 +367,7 @@
 
     /* Copyright bar */
     .site-footer-bottom {
-        @apply px-6 py-5 text-center text-base md:px-12;
+        @apply border-t border-black/10 px-6 py-5 text-center font-tech text-[11px] tracking-[0.16em] uppercase md:px-12;
     }
 
     .site-footer-bottom p {
@@ -361,6 +381,13 @@
 }
 
     </style>
+
+    <!-- Favicon links-->    
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/img/favicon_io/apple-touch-icon.png">    
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon_io/favicon-32x32.png">    
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon_io/favicon-16x16.png">    
+    <link rel="manifest" href="assets/img/favicon_io/site.webmanifest">
+
 	 <!-- MARCELO ARAUJO CRUZ FROTA 82163 -->
 </head>
 
@@ -370,18 +397,18 @@
      Copy JS too: the script opens and closes the menu on phones. -->
 <!-- aria-current="page" marks the link to the page you are on.
      On each page, move it to that page's link. -->
-<nav class="site-nav bg-slate-900" aria-label="Main">
+<nav class="site-nav site-nav-sticky bg-[#f3f4f6]/90" aria-label="Main">
     <div class="site-nav-bar">
-        <a href="../index.html" class="site-nav-logo"><img src="../assets/img/logo-white.png" alt="Mary Smith"></a>
-        <button type="button" class="site-nav-toggle text-slate-300" aria-expanded="false" aria-controls="site-nav-menu" aria-label="Menu">
+        <a href="../index.html" class="site-nav-logo"><img src="../assets/img/futuristcLogo MACF.png" alt="Marcelo Araujo"></a>
+        <button type="button" class="site-nav-toggle text-[#111111]" aria-expanded="false" aria-controls="site-nav-menu" aria-label="Menu">
             <svg class="site-nav-icon-open" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
             <svg class="site-nav-icon-close" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
         </button>
-        <ul id="site-nav-menu" class="site-nav-menu bg-slate-900">
-            <li><a href="../index.html" class="site-nav-link text-slate-300 hover:text-white aria-[current=page]:text-sky-300">HOME</a></li>
-            <li><a href="../portfolio/index.html" class="site-nav-link text-slate-300 hover:text-white aria-[current=page]:text-sky-300">PORTFOLIO</a></li>
-            <li><a href="../store/index.html" class="site-nav-link text-slate-300 hover:text-white aria-[current=page]:text-sky-300">STORE</a></li>
-            <li><a class='site-nav-button rounded-lg bg-sky-300 text-slate-900 hover:bg-sky-500' href='/dorset/projects-ui/project-home-checklist/resources/w-dark-contact/'>CONTACT</a></li>
+        <ul id="site-nav-menu" class="site-nav-menu bg-[#f3f4f6]">
+            <li><a href="../index.html" class="site-nav-link text-[#111111] hover:text-neutral-600 aria-[current=page]:text-[#111111]">HOME</a></li>
+            <li><a href="../portfolio/index.html" class="site-nav-link text-[#111111] hover:text-neutral-600 aria-[current=page]:text-[#111111]">PORTFOLIO</a></li>
+            <li><a href="../store/index.html" class="site-nav-link text-[#111111] hover:text-neutral-600 aria-[current=page]:text-[#111111]">STORE</a></li>
+            <li><a href="../contact/index.html" class='site-nav-button rounded-none bg-[#111111] text-white hover:bg-neutral-800' href='/dorset/projects-ui/project-home-checklist/resources/w-dark-contact/'>CONTACT</a></li>
         </ul>
     </div>
 </nav>
@@ -389,10 +416,10 @@
 
 
 <!-- Hero -->
-<header class="hero bg-sky-950">
+<header class="hero bg-[#f3f4f6]">
     <div class="hero-content">
-        <h1 class="text-sky-300 tracking-[-0.050em]">Get in touch</h1>
-        <h2 class="text-slate-300 tracking-[-0.025em]">Have a project you would like to discuss? Let's make something great together! Email me at <a href="mailto:25956@student.dorset-college.ie" class="text-sky-300 hover:text-sky-500 underline">25956@student.dorset-college.ie</a> or use the form below to let me know a little more about your objectives and I'll get back to you.</h2>
+        <h1 class="text-[#111111]">Get in touch</h1>
+        <h2 class="text-neutral-700">Have a project you would like to discuss? Let's make something great together! Email me at <a href="mailto:82163@student.dorset-college.ie" class="text-[#111111] hover:text-neutral-500 underline font-bold">82163@student.dorset-college.ie</a> or use the form below to let me know a little more about your objectives and I'll get back to you.</h2>
     </div>
 </header>
 
@@ -401,27 +428,27 @@
     <main>
 
 <!-- Form section -->
-<section class="form-split form-split-reverse bg-slate-900">
+<section class="form-split form-split-reverse bg-[#f3f4f6]">
     <div class="form-split-grid">
 
         <div class="form-split-text">
-            <h2 class="text-sky-300">Contact form</h2>
-            <p class="text-slate-300">Drop me a message and I will get back to you within one working day.</p>
+            <h2 class="text-[#111111]">Contact form</h2>
+            <p class="text-neutral-600">Drop me a message and I will get back to you within one working day.</p>
             <form id="email-form" method="post" action="https://formspree.io/f/your-form-id" class="form-split-form">
                 <div class="form-split-row">
-                    <label for="full_name" class="text-white">Full Name</label>
-                    <input type="text" name="full_name" id="full_name" autocomplete="name" required class="form-split-field border rounded-lg bg-slate-800 text-white border-sky-300 focus:outline-sky-400">
+                    <label for="full_name" class="text-[#111111]">Full Name</label>
+                    <input type="text" name="full_name" id="full_name" autocomplete="name" required class="form-split-field border rounded-none bg-[#f9fafb] text-[#111111] border-black/25 focus:border-[#111111] focus:outline-[#111111]">
                 </div>
                 <div class="form-split-row">
-                    <label for="email_address" class="text-white">Email</label>
-                    <input type="email" name="email_address" id="email_address" autocomplete="email" required class="form-split-field border rounded-lg bg-slate-800 text-white border-sky-300 focus:outline-sky-400">
+                    <label for="email_address" class="text-[#111111]">Email</label>
+                    <input type="email" name="email_address" id="email_address" autocomplete="email" required class="form-split-field border rounded-none bg-[#f9fafb] text-[#111111] border-black/25 focus:border-[#111111] focus:outline-[#111111]">
                 </div>
                 <div class="form-split-row">
-                    <label for="form_message" class="text-white">How can I help you?</label>
-                    <textarea name="form_message" id="form_message" rows="3" required class="form-split-field border rounded-lg bg-slate-800 text-white border-sky-300 focus:outline-sky-400"></textarea>
+                    <label for="form_message" class="text-[#111111]">How can I help you?</label>
+                    <textarea name="form_message" id="form_message" rows="3" required class="form-split-field border rounded-none bg-[#f9fafb] text-[#111111] border-black/25 focus:border-[#111111] focus:outline-[#111111]"></textarea>
                 </div>
                 <div class="form-split-footer">
-                    <button type="submit" class="form-split-button rounded-lg bg-sky-300 text-slate-900 hover:bg-sky-200">
+                    <button type="submit" class="form-split-button rounded-none bg-[#111111] text-white hover:bg-neutral-800">
                         <span>Send</span>
                         <svg class="form-split-button-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/></svg>
                     </button>
@@ -442,28 +469,28 @@
 
 <!-- Footer: replaces the empty <footer> in the starter page -->
 <footer class="site-footer">
-    <div class="site-footer-main bg-sky-950">
+    <div class="site-footer-main bg-white">
         <div class="site-footer-inner">
-            <p class="site-footer-name text-white font-bold">Mary Smith</p>
-            <p class="site-footer-tagline text-slate-300 italic">Frontend Developer</p>
+            <p class="site-footer-name text-[#111111] font-bold">Marcelo Araujo</p>
+            <p class="site-footer-tagline text-neutral-600">Front-end Developer</p>
             <nav class="site-footer-nav" aria-label="Footer">
                 <ul class="site-footer-links">
-                    <li><a href="../index.html" class="site-footer-link text-sky-300 hover:text-sky-100">Home</a></li>
-                    <li><a href="../portfolio/index.html" class="site-footer-link text-sky-300 hover:text-sky-100">Portfolio</a></li>
-                    <li><a href="../store/index.html" class="site-footer-link text-sky-300 hover:text-sky-100">Store</a></li>
-                    <li><a class='site-footer-link text-sky-300 hover:text-sky-100' href='/dorset/projects-ui/project-home-checklist/resources/w-dark-contact/'>Contact</a></li>
+                    <li><a href="../index.html" class="site-footer-link text-[#111111] hover:text-neutral-500">Home</a></li>
+                    <li><a href="../portfolio/index.html" class="site-footer-link text-[#111111] hover:text-neutral-500">Portfolio</a></li>
+                    <li><a href="../store/index.html" class="site-footer-link text-[#111111] hover:text-neutral-500">Store</a></li>
+                    <li><a href="../contact/index.html" class='site-footer-link text-[#111111] hover:text-neutral-500' href='/dorset/projects-ui/project-home-checklist/resources/w-dark-contact/'>Contact</a></li>
 
-                    <li><a class='site-footer-link text-sky-300 hover:text-sky-100' href='/dorset/projects-ui/project-home-checklist/resources/privacy'>Legal &amp; Privacy</a></li>
+                    <li><a href="../privacy.html" class='site-footer-link text-[#111111] hover:text-neutral-500' href='/dorset/projects-ui/project-home-checklist/resources/privacy'>Legal &amp; Privacy</a></li>
                 </ul>
             </nav>
             <ul class="site-footer-social" aria-label="Social media">
-                <li><a href="https://www.linkedin.com/" aria-label="LinkedIn" class="text-sky-300 hover:text-sky-100"><svg class="site-footer-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg></a></li>
-                <li><a href="https://github.com/" aria-label="GitHub" class="text-sky-300 hover:text-sky-100"><svg class="site-footer-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg></a></li>
+                <li><a href="https://www.linkedin.com/" aria-label="LinkedIn" class="text-[#111111] hover:text-neutral-500"><svg class="site-footer-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg></a></li>
+                <li><a href="https://github.com/" aria-label="GitHub" class="text-[#111111] hover:text-neutral-500"><svg class="site-footer-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg></a></li>
             </ul>
         </div>
     </div>
-    <div class="site-footer-bottom bg-slate-900">
-        <p class="text-slate-300">Copyright © 2026 Mary Smith. All rights reserved.</p>
+    <div class="site-footer-bottom bg-[#f3f4f6]">
+        <p class="text-neutral-600">Copyright © 2026 Marcelo Araujo. All rights reserved.</p>
     </div>
 </footer>
 
